@@ -11,10 +11,9 @@
     "dist:win": "node scripts/make-icon.cjs && npm run build && electron-builder --win nsis --x64",
     "test": "node --test"
   },
-  "dependencies": {
-    "electron": "^35.0.0"
-  },
+  "dependencies": {},
   "devDependencies": {
+    "electron": "^35.0.0",
     "@types/node": "^22.13.0",
     "typescript": "^5.7.3",
     "electron-builder": "^26.0.12",
