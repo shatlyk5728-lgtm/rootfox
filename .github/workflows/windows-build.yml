@@ -1,0 +1,32 @@
+name: RootFox Windows Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Generate application icon
+        run: node scripts/make-icon.cjs
+      - name: Build Windows x64 installer
+        run: npm run dist:win
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: RootFox-2.2.7-Windows-x64
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 30
