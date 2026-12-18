@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "npm run build && electron .",
-    "dist:win": "node scripts/make-icon.cjs && npm run build && electron-builder --win nsis --x64",
+    "dist:win": "node scripts/make-icon.cjs && npm run build && electron-builder --win nsis --x64 --publish never",
     "test": "npm run build && node --test"
   },
   "dependencies": {},
@@ -24,9 +24,26 @@
     "appId": "com.rootfox.browser",
     "productName": "RootFox",
     "asar": true,
-    "files": ["dist/**/*", "src/renderer/**/*", "package.json"],
-    "directories": {"output": "release", "buildResources": "build"},
-    "win": {"target": [{"target": "nsis", "arch": ["x64"]}], "icon": "build/rootfox.ico"},
+    "files": [
+      "dist/**/*",
+      "src/renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/rootfox.ico"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
