@@ -1,46 +1,11 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; frame-src http: https:; object-src 'none';">
-  <title>RootFox</title>
-  <link rel="stylesheet" href="./styles.css">
-</head>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self';img-src 'self' data: https:;connect-src 'self';frame-src http: https:;object-src 'none'"><title>RootFox</title><link rel="stylesheet" href="./styles.css"></head>
 <body>
-  <header class="topbar">
-    <div class="brand"><div class="mark">RF</div><div><strong>ROOTFOX</strong><small>PRIVATE BROWSER · 4.4.5</small></div></div>
-    <div class="window-label">NEXUS / SECURE SESSION</div>
-    <div class="top-actions"><span class="status-dot"></span><span>PROTECTED</span></div>
-  </header>
-  <nav class="toolbar">
-    <button id="back" aria-label="Назад">←</button><button id="forward" aria-label="Вперёд">→</button><button id="reload" aria-label="Обновить">↻</button>
-    <form id="navform"><span class="lock">⌑</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Введите адрес сайта или поисковый запрос"><button class="go" type="submit">ПЕРЕЙТИ</button></form>
-    <button id="home" aria-label="Главная">⌂</button>
-  </nav>
-  <main>
-    <section id="homeview" class="hero">
-      <div class="eyebrow"><span></span> YOUR DIGITAL FRONTIER</div>
-      <h1>WELCOME TO<br><em>ROOTFOX</em></h1>
-      <p>Твоя скорость. Твои правила. Твой интернет.</p>
-      <div class="search"><input id="search" placeholder="Искать в Яндексе или ввести адрес"><button id="searchbtn" aria-label="Искать">→</button></div>
-      <div class="cards">
-        <article><small>01 / ENGINE</small><b>CHROMIUM CORE</b><span>Современная веб-совместимость</span></article>
-        <article><small>02 / PRIVACY</small><b>YOUR CONTROL</b><span>Настройки приватности под контролем</span></article>
-        <article><small>03 / IDENTITY</small><b>ROOTFOX 4.4.5</b><span>Собственный стиль. Без компромиссов.</span></article>
-      </div>
-      <div class="footnote">ROOTFOX TECHNOLOGIES <span>BUILT FOR THE NEXT WEB</span></div>
-    </section>
-    <section id="browser" class="browser hidden">
-      <webview id="view" src="about:blank" allowpopups></webview>
-      <div id="load-error" class="load-error hidden" role="alert">
-        <div class="error-mark">!</div>
-        <h2>Не удалось открыть страницу</h2>
-        <p>Проверь подключение к интернету и адрес сайта. Если сайт временно недоступен, попробуй ещё раз.</p>
-        <button id="retry" type="button">ПОПРОБОВАТЬ СНОВА</button>
-      </div>
-    </section>
-  </main>
-  <script src="../../dist/renderer/renderer.js"></script>
-</body>
-</html>
+<header class="topbar"><div class="brand"><div class="mark">RF</div><div><strong>ROOTFOX</strong><small>PRIVATE BROWSER</small></div></div><div class="top-center">YOUR WEB. YOUR RULES.</div><div class="top-actions"><span class="status-dot"></span><span>PROTECTED SESSION</span></div></header>
+<div class="tabstrip"><div id="tabs" class="tabs"></div><button id="newtab" class="newtab" title="Новая вкладка">＋</button></div>
+<nav class="toolbar"><button id="back" title="Назад">‹</button><button id="forward" title="Вперёд">›</button><button id="reload" title="Обновить">↻</button><button id="home" title="Домой">⌂</button><form id="navform"><span class="lock">◈</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Введите адрес или поисковый запрос"><button class="star" id="bookmark" type="button" title="Добавить закладку">☆</button><button class="go" type="submit">ОТКРЫТЬ</button></form><button id="menu" title="Меню">☰</button></nav>
+<div class="appbody"><aside class="rail"><button class="railbtn active" data-panel="home" title="Главная">⌂</button><button class="railbtn" data-panel="bookmarks" title="Закладки">☆</button><button class="railbtn" data-panel="history" title="История">◷</button><button class="railbtn" data-panel="downloads" title="Загрузки">↓</button><button class="railbtn" data-panel="settings" title="Настройки">⚙</button></aside>
+<main><section id="homeview" class="hero"><div class="hero-top"><div class="eyebrow"><span></span> THE NEXT GENERATION BROWSER</div><div class="version">ROOTFOX <b>4.4.5</b></div></div><h1>WELCOME TO<br><em>ROOTFOX.</em></h1><p class="tagline">Твой интернет. На твоих условиях.</p><form id="searchform" class="search"><span>⌕</span><input id="search" placeholder="Поиск в Яндексе или адрес сайта" autocomplete="off"><button type="submit">→</button></form><div class="quick-title">БЫСТРЫЙ ДОСТУП <span>ТВОИ ЛЮБИМЫЕ САЙТЫ</span></div><div id="speed-dial" class="speed-dial"><button data-url="https://yandex.com">Я <span>Яндекс</span></button><button data-url="https://youtube.com">▶ <span>YouTube</span></button><button data-url="https://wikipedia.org">W <span>Wikipedia</span></button><button data-url="https://github.com">⌘ <span>GitHub</span></button></div><div class="feature-row"><div><b>01</b><strong>FAST BY DESIGN</strong><span>Чистый и быстрый интерфейс</span></div><div><b>02</b><strong>YOUR PRIVACY</strong><span>Контроль разрешений сайтов</span></div><div><b>03</b><strong>MADE FOR YOU</strong><span>Персональный браузер</span></div></div></section>
+<section id="browser" class="browser hidden"><div id="webviews" class="webviews"></div><div id="load-error" class="load-error hidden"><div class="error-mark">!</div><h2>Страница не открылась</h2><p>Проверь адрес и подключение к интернету.</p><button id="retry">ПОВТОРИТЬ</button></div></section>
+<section id="panel" class="panel hidden"><div class="panel-head"><div><small>ROOTFOX LIBRARY</small><h2 id="panel-title">Закладки</h2></div><button id="close-panel">×</button></div><div id="panel-content"></div></section></main></div>
+<script src="../../dist/renderer/renderer.js"></script></body></html>
