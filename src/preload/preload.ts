@@ -1,6 +1,6 @@
 import { contextBridge } from "electron";
 
 contextBridge.exposeInMainWorld("rootfox", {
-  version: "2.2.7",
+  version: "4.4.5",
   platform: process.platform
 });
